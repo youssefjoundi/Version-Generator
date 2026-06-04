@@ -112,19 +112,33 @@ fun HomeScreen(
 
         AssembleTypeDropdown(viewModel.assembleType) { viewModel.assembleType = it }
 
-        Button(
-            onClick = { viewModel.runGradleCommand() },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = !viewModel.isRunning && viewModel.folderPath.isNotEmpty() && viewModel.keystorePath.isNotEmpty()
-        ) {
-            if (viewModel.isRunning) {
-                CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary)
-                Spacer(Modifier.width(8.dp))
-                Text("Running...")
-            } else {
-                Icon(Icons.Default.PlayArrow, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text("Run Gradle Command")
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(
+                onClick = { viewModel.runGradleCommand() },
+                modifier = Modifier.weight(1f),
+                enabled = !viewModel.isRunning && viewModel.folderPath.isNotEmpty() && viewModel.keystorePath.isNotEmpty()
+            ) {
+                if (viewModel.isRunning) {
+                    CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Running...")
+                } else {
+                    Icon(Icons.Default.PlayArrow, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Run Gradle Command")
+                }
+            }
+
+            if (viewModel.isSuccess) {
+                Button(
+                    onClick = { viewModel.locateApk() },
+                    modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary)
+                ) {
+                    Icon(Icons.Default.Folder, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("locate Apk")
+                }
             }
         }
 

@@ -21,7 +21,7 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "ma.pcard.versiongenerator"
+            packageName = "VersionGenerator"
             packageVersion = "1.0.0"
         }
     }

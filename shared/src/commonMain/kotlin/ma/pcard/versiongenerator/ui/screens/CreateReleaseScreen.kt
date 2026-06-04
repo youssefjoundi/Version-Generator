@@ -9,6 +9,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import ma.pcard.versiongenerator.data.GitHubService
@@ -25,6 +26,7 @@ fun CreateReleaseScreen(
     onBack: () -> Unit
 ) {
     LaunchedEffect(Unit) {
+        // Initialize the ViewModel with the provided version components
         viewModel.init(major, minor, build)
     }
 
@@ -40,15 +42,17 @@ fun CreateReleaseScreen(
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
             }
+            Spacer(Modifier.width(8.dp))
             Text("Create GitHub Release", style = MaterialTheme.typography.headlineMedium)
         }
 
         Text("Target Repository: ${GitHubService.OWNER}/${GitHubService.REPO}", style = MaterialTheme.typography.bodyLarge)
         
         OutlinedTextField(
-            value = viewModel.tag, 
-            onValueChange = { viewModel.tag = it }, 
-            label = { Text("Tag (major.minor.build)") }, 
+            value = viewModel.tag,
+            onValueChange = { viewModel.tag = it },
+            label = { Text("Tag (e.g., v1.0.0)") },
+            placeholder = { Text("Enter release tag") },
             modifier = Modifier.fillMaxWidth()
         )
         
@@ -63,7 +67,7 @@ fun CreateReleaseScreen(
             value = viewModel.notes,
             onValueChange = { viewModel.notes = it },
             label = { Text("Release Notes") },
-            modifier = Modifier.fillMaxWidth().height(150.dp),
+            modifier = Modifier.fillMaxWidth().height(750.dp),
             minLines = 5
         )
 

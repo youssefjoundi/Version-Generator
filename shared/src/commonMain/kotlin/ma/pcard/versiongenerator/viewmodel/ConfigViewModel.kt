@@ -8,7 +8,9 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.awt.Desktop
 import java.io.BufferedReader
+import java.io.File
 import java.io.InputStreamReader
 
 class ConfigViewModel : ViewModel() {
@@ -89,6 +91,19 @@ class ConfigViewModel : ViewModel() {
             } finally {
                 isRunning = false
             }
+        }
+    }
+
+    fun locateApk() {
+        val apkFolder = File(folderPath, "n5demo/build/outputs/apk/$assembleType")
+        if (apkFolder.exists()) {
+            try {
+                Desktop.getDesktop().open(apkFolder)
+            } catch (e: Exception) {
+                output += "\nError opening folder: ${e.message}"
+            }
+        } else {
+            output += "\nError: APK folder not found at ${apkFolder.absolutePath}"
         }
     }
 }

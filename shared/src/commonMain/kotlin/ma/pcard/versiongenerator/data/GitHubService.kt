@@ -12,9 +12,29 @@ import java.util.Properties
 
 object GitHubService {
     private val properties = Properties().apply {
-        val configFile = File("config.properties")
+        // 1. Try to load from external file (highest priority - allows overrides)
+        var configFile = File("config.properties")
+        if (!configFile.exists()) {
+            val parentFile = File("../config.properties")
+            if (parentFile.exists()) {
+                configFile = parentFile
+            }
+        }
+
         if (configFile.exists()) {
+            println("[DEBUG_LOG] GitHubService: Loading from file: ${configFile.absolutePath}")
             configFile.inputStream().use { load(it) }
+            println("[DEBUG_LOG] GitHubService: Loaded properties from file successfully")
+        } else {
+            // 2. Try to load from resources (bundled with the app distribution)
+            println("[DEBUG_LOG] GitHubService: External file not found, checking resources...")
+            val resourceStream = GitHubService::class.java.classLoader.getResourceAsStream("config.properties")
+            if (resourceStream != null) {
+                resourceStream.use { load(it) }
+                println("[DEBUG_LOG] GitHubService: Loaded properties from resources successfully")
+            } else {
+                println("[DEBUG_LOG] GitHubService: config.properties NOT FOUND in file or resources")
+            }
         }
     }
 
