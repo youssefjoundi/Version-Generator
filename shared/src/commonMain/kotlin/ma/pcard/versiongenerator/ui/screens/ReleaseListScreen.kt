@@ -89,8 +89,7 @@ fun ReleaseItem(release: GitHubRelease) {
             Spacer(Modifier.height(8.dp))
             Text(
                 text = release.body,
-                style = MaterialTheme.typography.bodyMedium,
-                maxLines = 3
+                style = MaterialTheme.typography.bodyMedium
             )
             
             if (release.assets.isNotEmpty()) {
